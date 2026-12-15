@@ -1,0 +1,16 @@
+PL_KEY,PL_LINE,PL_ORDER,LINE_TYPE,REPORT_SIGN
+GROSS_REV,Gross Revenue,10,Line,-1
+DEDUCTIONS,Sales Deductions,20,Line,-1
+NET_REV,Net Revenue,30,Subtotal,
+COGS,Cost of Goods Sold,40,Line,-1
+GROSS_PROFIT,Gross Profit,50,Subtotal,
+OPEX,Operating Expenses,60,Line,-1
+EBITDA,EBITDA,70,Subtotal,
+DA,Depreciation & Amortization,80,Line,-1
+EBIT,EBIT (Operating Profit),90,Subtotal,
+FIN_INCOME,Interest Income,100,Line,-1
+FIN_EXPENSE,Interest Expense,110,Line,-1
+FX,FX Gains / Losses,120,Line,-1
+EBT,Earnings Before Tax,130,Subtotal,
+TAX,Income Tax,140,Line,-1
+NET_INCOME,Net Income,150,Subtotal,

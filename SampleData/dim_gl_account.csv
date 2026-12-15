@@ -1,0 +1,21 @@
+SAKNR,TXT50,ACCOUNT_GROUP,PL_KEY,PL_LINE,PL_ORDER
+400000,Product Revenue - Domestic,Revenue,GROSS_REV,Gross Revenue,10
+400100,Product Revenue - Export,Revenue,GROSS_REV,Gross Revenue,10
+410000,Service Revenue,Revenue,GROSS_REV,Gross Revenue,10
+490000,Sales Deductions & Discounts,Revenue,DEDUCTIONS,Sales Deductions,20
+500000,Material Consumption,COGS,COGS,Cost of Goods Sold,40
+510000,Direct Labor,COGS,COGS,Cost of Goods Sold,40
+520000,Manufacturing Overhead,COGS,COGS,Cost of Goods Sold,40
+530000,Inbound Freight,COGS,COGS,Cost of Goods Sold,40
+600000,Salaries & Wages,OpEx,OPEX,Operating Expenses,60
+610000,Social Security & Benefits,OpEx,OPEX,Operating Expenses,60
+620000,Rent & Facilities,OpEx,OPEX,Operating Expenses,60
+630000,Marketing & Advertising,OpEx,OPEX,Operating Expenses,60
+640000,Travel & Entertainment,OpEx,OPEX,Operating Expenses,60
+650000,IT & Software,OpEx,OPEX,Operating Expenses,60
+660000,Professional Fees,OpEx,OPEX,Operating Expenses,60
+670000,Depreciation & Amortization,D&A,DA,Depreciation & Amortization,80
+700000,Interest Income,Finance,FIN_INCOME,Interest Income,100
+710000,Interest Expense,Finance,FIN_EXPENSE,Interest Expense,110
+720000,FX Gains / Losses,Finance,FX,FX Gains / Losses,120
+800000,Income Tax Expense,Tax,TAX,Income Tax,140

@@ -1,0 +1,25 @@
+BUKRS,KOSTL,KOSTL_TEXT,PRCTR
+1000,100010,Production - Industrial,P1000
+1000,100020,Production - Consumer,P1100
+1000,100030,Sales - Industrial,P1000
+1000,100040,Sales - Consumer,P1100
+1000,100050,Services Delivery,P1200
+1000,100060,Research & Development,P1900
+1000,100070,Finance & Admin,P1900
+1000,100080,IT,P1900
+2000,200010,Production - Industrial,P1000
+2000,200020,Production - Consumer,P1100
+2000,200030,Sales - Industrial,P1000
+2000,200040,Sales - Consumer,P1100
+2000,200050,Services Delivery,P1200
+2000,200060,Research & Development,P1900
+2000,200070,Finance & Admin,P1900
+2000,200080,IT,P1900
+3000,300010,Production - Industrial,P1000
+3000,300020,Production - Consumer,P1100
+3000,300030,Sales - Industrial,P1000
+3000,300040,Sales - Consumer,P1100
+3000,300050,Services Delivery,P1200
+3000,300060,Research & Development,P1900
+3000,300070,Finance & Admin,P1900
+3000,300080,IT,P1900
