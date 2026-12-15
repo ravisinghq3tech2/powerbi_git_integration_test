@@ -1,0 +1,41 @@
+table Company
+	lineageTag: 5159fce0-f073-41ff-8917-40deddc61425
+
+	column BUKRS
+		dataType: string
+		lineageTag: d21413f4-1173-4396-957f-298003d3e264
+		summarizeBy: none
+		sourceColumn: BUKRS
+
+	column BUTXT
+		dataType: string
+		lineageTag: c26a56d8-3d0d-4b2c-8687-eb39a24164fb
+		summarizeBy: none
+		sourceColumn: BUTXT
+
+	column WAERS
+		dataType: string
+		lineageTag: 90e52097-8dfd-427e-bebd-00ebb7127cbd
+		summarizeBy: none
+		sourceColumn: WAERS
+
+	column LAND1
+		dataType: string
+		lineageTag: 89e67cb1-a79a-4dfb-8990-270836e433bf
+		summarizeBy: none
+		sourceColumn: LAND1
+
+	partition Company = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_company_code.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"BUKRS", type text}, {"BUTXT", type text}, {"WAERS", type text}, {"LAND1", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

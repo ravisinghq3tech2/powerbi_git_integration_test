@@ -1,0 +1,227 @@
+table Actuals
+	lineageTag: b5eeb6da-269a-44c1-b2b0-a15e7f317168
+
+	/// Actuals in group currency (USD), P&L sign: revenue positive, costs negative.
+	measure 'Actual USD' = -SUM(Actuals[KSL])
+		formatString: #,0;(#,0);-
+		displayFolder: Base
+		lineageTag: 9a2e59c4-98e9-4c32-a143-20ebff301c49
+
+	/// Plan in USD, limited to periods that already have actuals so Actual vs Plan is like-for-like.
+	measure 'Plan USD' = CALCULATE(-SUM('Plan'[KSL]), FiscalPeriod[HAS_ACTUALS] = 1)
+		formatString: #,0;(#,0);-
+		displayFolder: Base
+		lineageTag: 7c4d90b4-fcce-4bd4-ae9f-f0ff16f3cabc
+
+	measure 'Variance USD' = [Actual USD] - [Plan USD]
+		formatString: #,0;(#,0);-
+		displayFolder: Base
+		lineageTag: 335d5101-2b47-4c3d-bc64-8a97f01db529
+
+	measure 'Variance %' = DIVIDE([Variance USD], ABS([Plan USD]))
+		formatString: 0.0%;-0.0%
+		displayFolder: Base
+		lineageTag: c6ebaf64-1356-4a4d-878c-08d22dc86904
+
+	measure 'Net Revenue' = CALCULATE([Actual USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 30))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: 7d7a1a36-fb4e-41c5-bde3-8f3cf0d02ec6
+
+	measure 'Net Revenue Plan' = CALCULATE([Plan USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 30))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: 710627f6-2255-4fab-896b-e0e02917bd24
+
+	measure 'Gross Profit' = CALCULATE([Actual USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 50))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: 4e0f24bf-b6ad-4420-9c2a-d9cd8cc2caa9
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Net Revenue])
+		formatString: 0.0%;-0.0%
+		displayFolder: KPIs
+		lineageTag: 3c56b3eb-663e-4a17-8007-aa3b1da54046
+
+	measure EBITDA = CALCULATE([Actual USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 70))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: e2633aec-b674-4978-9bd3-9de7caf62ace
+
+	measure 'EBITDA Plan' = CALCULATE([Plan USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 70))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: 59325e04-e68d-412f-b8c0-48fb1d5e9a7d
+
+	measure 'EBITDA Margin %' = DIVIDE([EBITDA], [Net Revenue])
+		formatString: 0.0%;-0.0%
+		displayFolder: KPIs
+		lineageTag: d511a210-271a-4173-8b34-63c5ad542d5e
+
+	measure 'Net Income' = CALCULATE([Actual USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 150))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: b06744e6-b13d-48be-b0a9-4d0a78cf71ac
+
+	measure 'Net Income Plan' = CALCULATE([Plan USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= 150))
+		formatString: $#,0.0,,"M"
+		displayFolder: KPIs
+		lineageTag: 2fbe0356-8645-4650-ab90-72f77fd2af90
+
+	measure 'Net Income vs Plan %' = DIVIDE([Net Income] - [Net Income Plan], ABS([Net Income Plan]))
+		formatString: 0.0%;-0.0%
+		displayFolder: KPIs
+		lineageTag: 5cea1f82-2a40-440d-b739-a3f105979012
+
+	measure 'P&L Actual' =
+			VAR o = MAX(PLStructure[PL_ORDER])
+			VAR isSub = SELECTEDVALUE(PLStructure[LINE_TYPE]) = "Subtotal"
+			RETURN IF(isSub, CALCULATE([Actual USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= o)), [Actual USD])
+		formatString: #,0;(#,0);-
+		displayFolder: P&L Statement
+		lineageTag: 9c59cbd3-3bcf-4bac-8d13-dd3a168de8b0
+
+	measure 'P&L Plan' =
+			VAR o = MAX(PLStructure[PL_ORDER])
+			VAR isSub = SELECTEDVALUE(PLStructure[LINE_TYPE]) = "Subtotal"
+			RETURN IF(isSub, CALCULATE([Plan USD], FILTER(ALL(PLStructure), PLStructure[PL_ORDER] <= o)), [Plan USD])
+		formatString: #,0;(#,0);-
+		displayFolder: P&L Statement
+		lineageTag: 78d0b43a-faa3-4169-b2d3-e3d0db485c0f
+
+	measure 'P&L Variance' = [P&L Actual] - [P&L Plan]
+		formatString: #,0;(#,0);-
+		displayFolder: P&L Statement
+		lineageTag: d2b667ba-156c-41cd-b1bf-f19a086c5148
+
+	measure 'P&L Variance %' = DIVIDE([P&L Variance], ABS([P&L Plan]))
+		formatString: 0.0%;-0.0%
+		displayFolder: P&L Statement
+		lineageTag: 3f22392e-0841-4ed6-a63f-9700318307b7
+
+	column RBUKRS
+		dataType: string
+		isHidden
+		lineageTag: a2b0fdc1-b80a-441e-88d1-3a8d77ee8b83
+		summarizeBy: none
+		sourceColumn: RBUKRS
+
+	column PERIOD_KEY
+		dataType: int64
+		isHidden
+		lineageTag: eaed903c-f55e-46db-bd3d-3d16a6fbaf26
+		summarizeBy: none
+		sourceColumn: PERIOD_KEY
+
+	column BELNR
+		dataType: string
+		lineageTag: a36193f3-507d-4469-9a92-00b4dc509885
+		summarizeBy: none
+		sourceColumn: BELNR
+
+	column DOCLN
+		dataType: int64
+		lineageTag: 6bc178b0-6c69-4af7-bf21-b25925a36557
+		summarizeBy: sum
+		sourceColumn: DOCLN
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACCT
+		dataType: string
+		isHidden
+		lineageTag: d9faddbf-0448-4908-a042-daa7dc1225b6
+		summarizeBy: none
+		sourceColumn: RACCT
+
+	column PRCTR
+		dataType: string
+		isHidden
+		lineageTag: 29d832ad-539d-420d-a7a0-afb75c67e201
+		summarizeBy: none
+		sourceColumn: PRCTR
+
+	column KOSTL
+		dataType: string
+		isHidden
+		lineageTag: 8ae438dc-9bb6-48d0-8020-c68b8270dd56
+		summarizeBy: none
+		sourceColumn: KOSTL
+
+	column BLART
+		dataType: string
+		lineageTag: 313317ec-e8d7-4a07-97d2-4aecec4208c2
+		summarizeBy: none
+		sourceColumn: BLART
+
+	column BUDAT
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4ff9f3c5-eba7-4cbf-8d1b-76363aefaf4a
+		summarizeBy: none
+		sourceColumn: BUDAT
+
+		variation Variation
+			isDefault
+			relationship: a6069181-f65c-4f6b-b707-ad463a453653
+			defaultHierarchy: LocalDateTable_b4a09787-a861-41ec-9fd2-b6a8c2a36304.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RHCUR
+		dataType: string
+		lineageTag: f63a001b-102d-41d4-abb5-f67e15a1251a
+		summarizeBy: none
+		sourceColumn: RHCUR
+
+	column HSL
+		dataType: double
+		isHidden
+		lineageTag: 57d19b35-ff17-4fe8-a15b-68743a4d4080
+		summarizeBy: sum
+		sourceColumn: HSL
+
+	column KSL
+		dataType: double
+		isHidden
+		lineageTag: 308ca9cf-8d90-4c07-a2c8-fd9223d054b4
+		summarizeBy: sum
+		sourceColumn: KSL
+
+	column RLDNR
+		dataType: string
+		lineageTag: 0cd71691-6e85-45de-bc80-94612de56319
+		summarizeBy: none
+		sourceColumn: RLDNR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GJAHR
+		dataType: string
+		lineageTag: bf44d6dd-d818-43b5-9af2-2152a02b2ca0
+		summarizeBy: none
+		sourceColumn: GJAHR
+
+		annotation SummarizationSetBy = Automatic
+
+	column POPER
+		dataType: string
+		lineageTag: 0452903d-dff4-43b6-a606-8f402df5262c
+		summarizeBy: none
+		sourceColumn: POPER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Actuals = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_gl_line_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Prepared = Table.AddColumn(Promoted, "PERIOD_KEY", each Number.From([GJAHR]) * 100 + Number.From([POPER]), Int64.Type),
+					Typed = Table.TransformColumnTypes(Prepared, {{"RBUKRS", type text}, {"PERIOD_KEY", Int64.Type}, {"BELNR", type text}, {"DOCLN", Int64.Type}, {"RACCT", type text}, {"PRCTR", type text}, {"KOSTL", type text}, {"BLART", type text}, {"BUDAT", type date}, {"RHCUR", type text}, {"HSL", type number}, {"KSL", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

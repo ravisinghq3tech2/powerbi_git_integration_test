@@ -1,0 +1,95 @@
+table FiscalPeriod
+	lineageTag: 6cce012f-8b18-4f90-bf20-925e2f040f93
+
+	column PERIOD_KEY
+		dataType: int64
+		lineageTag: deb4ee15-1798-4ce0-b366-247204496f4e
+		summarizeBy: none
+		sourceColumn: PERIOD_KEY
+
+	column GJAHR
+		dataType: string
+		lineageTag: 3abf08e8-117f-48c5-93b8-c3d8b9fc31b9
+		summarizeBy: none
+		sourceColumn: GJAHR
+
+	column POPER
+		dataType: int64
+		isHidden
+		lineageTag: 9e73e5f3-722a-40b3-a451-9efd584a347f
+		summarizeBy: sum
+		sourceColumn: POPER
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NAME
+		dataType: string
+		lineageTag: 0abeb120-e10a-46a3-9e87-f66edf38326d
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+		sortByColumn: POPER
+
+	column YEAR_MONTH
+		dataType: string
+		lineageTag: c8c4c3d7-f69f-4011-b5ce-97c215c0680b
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+		sortByColumn: PERIOD_KEY
+
+	column QUARTER
+		dataType: string
+		lineageTag: c52a890d-e414-495f-87c0-4a656f27f211
+		summarizeBy: none
+		sourceColumn: QUARTER
+
+	column PERIOD_START
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: db3c9d9d-0c14-4ee3-8daa-bf27b5a3f6e0
+		summarizeBy: none
+		sourceColumn: PERIOD_START
+
+		variation Variation
+			isDefault
+			relationship: 158dcb85-5013-4baf-9c8c-a80e5d59f76f
+			defaultHierarchy: LocalDateTable_d11ef231-8335-4de6-891f-c873a7fe9f24.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PERIOD_END
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ddf7bd64-bdee-4f2a-b404-95d0caf30596
+		summarizeBy: none
+		sourceColumn: PERIOD_END
+
+		variation Variation
+			isDefault
+			relationship: 65bc8e5d-a1e7-4e04-b0b9-bfbdb1afe3c9
+			defaultHierarchy: LocalDateTable_8853fdaf-cb0e-4be7-a0bf-9ebe616b32a3.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HAS_ACTUALS
+		dataType: int64
+		lineageTag: ddf501ba-91ab-4158-a448-f854c4a20cd0
+		summarizeBy: sum
+		sourceColumn: HAS_ACTUALS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FiscalPeriod = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_fiscal_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Prepared = Table.TransformColumns(Promoted, {{"QUARTER", each "Q" & _, type text}}),
+					Typed = Table.TransformColumnTypes(Prepared, {{"PERIOD_KEY", Int64.Type}, {"GJAHR", type text}, {"POPER", Int64.Type}, {"MONTH_NAME", type text}, {"YEAR_MONTH", type text}, {"QUARTER", type text}, {"PERIOD_START", type date}, {"PERIOD_END", type date}, {"HAS_ACTUALS", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

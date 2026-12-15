@@ -1,0 +1,93 @@
+table Plan
+	lineageTag: 28849194-7686-4949-bd49-9753aae3e1dd
+
+	column RBUKRS
+		dataType: string
+		isHidden
+		lineageTag: 4491fe19-c7f8-45f3-8b03-e08f33e17fed
+		summarizeBy: none
+		sourceColumn: RBUKRS
+
+	column PERIOD_KEY
+		dataType: int64
+		isHidden
+		lineageTag: ff3ce2be-0727-499d-83f9-f519c8720dad
+		summarizeBy: none
+		sourceColumn: PERIOD_KEY
+
+	column PLAN_VERSION
+		dataType: string
+		lineageTag: e62c7c3e-acb1-4a9c-8668-7016dddecc49
+		summarizeBy: none
+		sourceColumn: PLAN_VERSION
+
+	column RACCT
+		dataType: string
+		isHidden
+		lineageTag: ac525671-b499-4309-8e39-3dd1eb64e799
+		summarizeBy: none
+		sourceColumn: RACCT
+
+	column PRCTR
+		dataType: string
+		isHidden
+		lineageTag: 2295fea4-1ff3-4e7e-a4e8-50580c6b21f1
+		summarizeBy: none
+		sourceColumn: PRCTR
+
+	column KOSTL
+		dataType: string
+		isHidden
+		lineageTag: a2e9e57e-9495-4c73-be5f-a75e8773afb5
+		summarizeBy: none
+		sourceColumn: KOSTL
+
+	column RHCUR
+		dataType: string
+		lineageTag: 30e764e5-ca32-4572-ae9b-84915df42c1c
+		summarizeBy: none
+		sourceColumn: RHCUR
+
+	column HSL
+		dataType: double
+		isHidden
+		lineageTag: 7894edd4-7090-492a-973f-b75cc817470c
+		summarizeBy: sum
+		sourceColumn: HSL
+
+	column KSL
+		dataType: double
+		isHidden
+		lineageTag: 8c3fa683-d79f-4afd-9f10-e44460ed275d
+		summarizeBy: sum
+		sourceColumn: KSL
+
+	column GJAHR
+		dataType: string
+		lineageTag: 27168da9-07c2-4868-a958-9ee95cac8bd3
+		summarizeBy: none
+		sourceColumn: GJAHR
+
+		annotation SummarizationSetBy = Automatic
+
+	column POPER
+		dataType: string
+		lineageTag: 64c40103-6c3c-4f1b-905e-20a5c05250b1
+		summarizeBy: none
+		sourceColumn: POPER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_gl_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Prepared = Table.AddColumn(Promoted, "PERIOD_KEY", each Number.From([GJAHR]) * 100 + Number.From([POPER]), Int64.Type),
+					Typed = Table.TransformColumnTypes(Prepared, {{"RBUKRS", type text}, {"PERIOD_KEY", Int64.Type}, {"PLAN_VERSION", type text}, {"RACCT", type text}, {"PRCTR", type text}, {"KOSTL", type text}, {"RHCUR", type text}, {"HSL", type number}, {"KSL", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,5 @@
+expression DataFolder = "E:\Everest\Misc\Powerbi_report_1\SampleData" meta [IsParameterQueryRequired=true, Type="Text", IsParameterQuery=true]
+	lineageTag: 2620d972-6cef-430d-9ec1-86d3bd33eba1
+
+	annotation PBI_ResultType = Text
+

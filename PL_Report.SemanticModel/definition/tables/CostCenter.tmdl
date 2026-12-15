@@ -1,0 +1,41 @@
+table CostCenter
+	lineageTag: da5b81d1-54e9-4f88-a3f0-2f6a9ada9c28
+
+	column KOSTL
+		dataType: string
+		lineageTag: 9b792608-05a5-49e6-8365-12b30f7ef203
+		summarizeBy: none
+		sourceColumn: KOSTL
+
+	column KOSTL_TEXT
+		dataType: string
+		lineageTag: 8122907b-7aa9-450e-b57a-c6bdc0dd2b88
+		summarizeBy: none
+		sourceColumn: KOSTL_TEXT
+
+	column BUKRS
+		dataType: string
+		isHidden
+		lineageTag: 0db12b62-0517-4dfb-9504-49df5978bb7e
+		summarizeBy: none
+		sourceColumn: BUKRS
+
+	column PRCTR
+		dataType: string
+		isHidden
+		lineageTag: 54bca845-14e3-4a98-8fde-3664343ac11c
+		summarizeBy: none
+		sourceColumn: PRCTR
+
+	partition CostCenter = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_cost_center.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"KOSTL", type text}, {"KOSTL_TEXT", type text}, {"BUKRS", type text}, {"PRCTR", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

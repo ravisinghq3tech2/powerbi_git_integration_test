@@ -1,0 +1,54 @@
+table GLAccount
+	lineageTag: 8cad4c1f-f2bb-4201-9af0-b8b5b741fc82
+
+	column SAKNR
+		dataType: string
+		lineageTag: 1deabe14-ab8e-463f-94f9-e0ebc0bb9263
+		summarizeBy: none
+		sourceColumn: SAKNR
+
+	column TXT50
+		dataType: string
+		lineageTag: 0be7c484-b4e7-4700-867b-0dda57148996
+		summarizeBy: none
+		sourceColumn: TXT50
+
+	column ACCOUNT_GROUP
+		dataType: string
+		lineageTag: 30dc0d22-b50c-44da-84d7-6494e345311c
+		summarizeBy: none
+		sourceColumn: ACCOUNT_GROUP
+
+	column PL_KEY
+		dataType: string
+		isHidden
+		lineageTag: bc26992a-a498-4b02-b1b0-a0321ccb690c
+		summarizeBy: none
+		sourceColumn: PL_KEY
+
+	column PL_LINE
+		dataType: string
+		isHidden
+		lineageTag: 097037e4-3133-4da7-85cd-7894f8d39814
+		summarizeBy: none
+		sourceColumn: PL_LINE
+
+	column PL_ORDER
+		dataType: int64
+		isHidden
+		lineageTag: d65a1dc2-c079-4aeb-8bfe-8f6205c51d07
+		summarizeBy: none
+		sourceColumn: PL_ORDER
+
+	partition GLAccount = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_gl_account.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"SAKNR", type text}, {"TXT50", type text}, {"ACCOUNT_GROUP", type text}, {"PL_KEY", type text}, {"PL_LINE", type text}, {"PL_ORDER", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

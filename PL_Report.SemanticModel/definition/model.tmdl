@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+annotation PBI_QueryOrder = ["Company","ProfitCenter","CostCenter","FiscalPeriod","PLStructure","GLAccount","Actuals","Plan","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Company
+ref table ProfitCenter
+ref table CostCenter
+ref table FiscalPeriod
+ref table PLStructure
+ref table GLAccount
+ref table Actuals
+ref table Plan
+ref table DateTableTemplate_47e3e473-0886-42f3-a4ee-4f0380fd7c70
+ref table LocalDateTable_d11ef231-8335-4de6-891f-c873a7fe9f24
+ref table LocalDateTable_8853fdaf-cb0e-4be7-a0bf-9ebe616b32a3
+ref table LocalDateTable_b4a09787-a861-41ec-9fd2-b6a8c2a36304
+
+ref cultureInfo en-US
+

@@ -1,0 +1,49 @@
+table PLStructure
+	lineageTag: 6fd22053-18e4-47b9-976a-8551f2800c6b
+
+	column PL_KEY
+		dataType: string
+		isHidden
+		lineageTag: 175afb6d-fcbf-434d-820a-a8c291795633
+		summarizeBy: none
+		sourceColumn: PL_KEY
+
+	column PL_LINE
+		dataType: string
+		lineageTag: 4a35684a-8271-41f8-b019-d02caad40df3
+		summarizeBy: none
+		sourceColumn: PL_LINE
+		sortByColumn: PL_ORDER
+
+	column PL_ORDER
+		dataType: int64
+		isHidden
+		lineageTag: 095dca79-ad42-4c94-b079-4ab73b479cbc
+		summarizeBy: none
+		sourceColumn: PL_ORDER
+
+	column LINE_TYPE
+		dataType: string
+		lineageTag: 4453e27e-d2a4-4ff7-a5ca-2f82dd9f3378
+		summarizeBy: none
+		sourceColumn: LINE_TYPE
+
+	column REPORT_SIGN
+		dataType: int64
+		isHidden
+		lineageTag: aee1ce76-ffb3-49f7-bcad-5ba5bb151f83
+		summarizeBy: none
+		sourceColumn: REPORT_SIGN
+
+	partition PLStructure = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_pl_structure.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"PL_KEY", type text}, {"PL_LINE", type text}, {"PL_ORDER", Int64.Type}, {"LINE_TYPE", type text}, {"REPORT_SIGN", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

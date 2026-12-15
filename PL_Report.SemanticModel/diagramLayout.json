@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 335.78904408418384,
+            "y": 263.78716246127578
+          },
+          "nodeIndex": "Actuals",
+          "nodeLineageTag": "b5eeb6da-269a-44c1-b2b0-a15e7f317168",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 788.42102123666655,
+            "y": 936.89687711776924
+          },
+          "nodeIndex": "Company",
+          "nodeLineageTag": "5159fce0-f073-41ff-8917-40deddc61425",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 226.73150293203935
+          },
+          "nodeIndex": "CostCenter",
+          "nodeLineageTag": "da5b81d1-54e9-4f88-a3f0-2f6a9ada9c28",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 686.79016982720293,
+            "y": 239.60546487855765
+          },
+          "nodeIndex": "FiscalPeriod",
+          "nodeLineageTag": "6cce012f-8b18-4f90-bf20-925e2f040f93",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 307.57264935469186,
+            "y": -50
+          },
+          "nodeIndex": "GLAccount",
+          "nodeLineageTag": "8cad4c1f-f2bb-4201-9af0-b8b5b741fc82",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 650.05675920392082,
+            "y": 587.86694355441978
+          },
+          "nodeIndex": "Plan",
+          "nodeLineageTag": "28849194-7686-4949-bd49-9753aae3e1dd",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 592.961514503821,
+            "y": -13.870934358211571
+          },
+          "nodeIndex": "PLStructure",
+          "nodeLineageTag": "6fd22053-18e4-47b9-976a-8551f2800c6b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 411.6297433716519,
+            "y": 936.64478459304155
+          },
+          "nodeIndex": "ProfitCenter",
+          "nodeLineageTag": "cf152fee-1cc0-43fd-87d3-fcbd8d93b221",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

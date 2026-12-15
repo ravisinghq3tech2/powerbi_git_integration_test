@@ -1,0 +1,59 @@
+relationship rel_01
+	fromColumn: Actuals.RBUKRS
+	toColumn: Company.BUKRS
+
+relationship rel_02
+	fromColumn: Actuals.PERIOD_KEY
+	toColumn: FiscalPeriod.PERIOD_KEY
+
+relationship rel_03
+	fromColumn: Actuals.RACCT
+	toColumn: GLAccount.SAKNR
+
+relationship rel_04
+	fromColumn: Actuals.PRCTR
+	toColumn: ProfitCenter.PRCTR
+
+relationship rel_05
+	fromColumn: Actuals.KOSTL
+	toColumn: CostCenter.KOSTL
+
+relationship rel_06
+	fromColumn: Plan.RBUKRS
+	toColumn: Company.BUKRS
+
+relationship rel_07
+	fromColumn: Plan.PERIOD_KEY
+	toColumn: FiscalPeriod.PERIOD_KEY
+
+relationship rel_08
+	fromColumn: Plan.RACCT
+	toColumn: GLAccount.SAKNR
+
+relationship rel_09
+	fromColumn: Plan.PRCTR
+	toColumn: ProfitCenter.PRCTR
+
+relationship rel_10
+	fromColumn: Plan.KOSTL
+	toColumn: CostCenter.KOSTL
+
+relationship rel_11
+	fromColumn: GLAccount.PL_KEY
+	toColumn: PLStructure.PL_KEY
+
+relationship 158dcb85-5013-4baf-9c8c-a80e5d59f76f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FiscalPeriod.PERIOD_START
+	toColumn: LocalDateTable_d11ef231-8335-4de6-891f-c873a7fe9f24.Date
+
+relationship 65bc8e5d-a1e7-4e04-b0b9-bfbdb1afe3c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FiscalPeriod.PERIOD_END
+	toColumn: LocalDateTable_8853fdaf-cb0e-4be7-a0bf-9ebe616b32a3.Date
+
+relationship a6069181-f65c-4f6b-b707-ad463a453653
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Actuals.BUDAT
+	toColumn: LocalDateTable_b4a09787-a861-41ec-9fd2-b6a8c2a36304.Date
+
