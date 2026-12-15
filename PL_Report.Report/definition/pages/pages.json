@@ -3,7 +3,8 @@
   "pageOrder": [
     "exec_summary",
     "pl_statement",
-    "test_chart"
+    "test_chart",
+    "versioning_test"
   ],
   "activePageName": "test_chart"
 }
